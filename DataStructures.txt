@@ -1,0 +1,44 @@
+1. Unordered Map
+    - Hash Table by calculating hash and then solving the collissions by seperate chaining
+    - Rebalancing/Rehashing takes place in betwee to make sure that the load factor remains normal
+    - On average O(1) operations but worst case can be O(n)
+    - Poor cache locality and hence bad for cache hits.
+    - Pointer chasing is involved.
+    - Alternatives:
+        - boost::flat_hash_map
+        - std::flat_hash_map
+
+2. Arrays
+    - Contiguous set of elements. Placed in a row major fashion
+    - Best for Cache as the spatial locality is quite good.
+
+3. Vectors
+    - Dynamic sized arrays.
+    - Resizing Algo: Double the size everytime you hit the boundary.
+        - A new heap allocated cotiguous space is created and the elements of previous vector is moved.
+        - Very bad for HFT systems if the vectors are not fixed sized.
+    
+4. Map
+    - Maps are sorted key value pairs. Similar to unordered map
+    - Implemented using Red-Black Trees (AVL Trees, Self Balancing)
+    - Time Complexity:
+        - O(logN) on average
+        - O(logN) o worst case
+    - A lot of pointer chasing is there, so not good for cache locality. (Multiple invalidations)
+
+5. Priority Queue
+    - Priority Queue is implemented using a linear data structure like vector (deque can also be used)
+    - By default it is a max heap
+    - Every time you push or pop the element it runs the heapify algorithm and then rebalances the overall tree in the struct.
+    - Implementation
+        template<
+            class T,
+            class Container = std::vector<T>,
+            class Compare = std::less<typename Container::value_type>
+        > class priority_queue;
+    - Time Complexity:
+        - O(logN) on addition and deletion
+        - O(1) on getting the first element
+    - Heapify Process
+        - Insertion (Heap-Up) - Put the element at the last of the vector and keep heapifying its parent
+        - Deletion (Heap-Down) - Remove the main root and move it to the last element of the structure. Keep heapifying the main root downwards.
